@@ -1,32 +1,47 @@
-import React from 'react';
-import { getPosterUrl } from '../utils/constants';
+import { getPosterUrl } from "../utils/constants";
 
 const MovieCard = ({ movie }) => {
   if (!movie) return null;
 
   return (
-    <div
+    <article
       data-id={movie.id}
-      className="w-64 rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 text-white shadow-md"
+      className="group w-36 overflow-hidden rounded-xl border border-slate-800 bg-slate-900 text-white transition-colors hover:border-slate-500 sm:w-48"
     >
-      <img
-        src={getPosterUrl(movie.poster_path)}
-        alt={movie.title}
-        className="w-full h-96 object-cover"
-      />
+      <div className="relative aspect-[2/3] overflow-hidden bg-slate-800">
+        {movie.poster_path ? (
+          <img
+            src={getPosterUrl(movie.poster_path)}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+          />
+        ) : (
+          <div className="grid h-full place-items-center px-3 text-center text-sm text-slate-300">
+            Poster unavailable
+          </div>
+        )}
 
-      <div className="p-3.5 space-y-2">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold text-sm">{movie.title}</h3>
-          <span className="text-xs text-amber-400 shrink-0">★ {movie.rating}</span>
-        </div>
+        {movie.rating != null && (
+          <span className="absolute right-2 top-2 rounded-md bg-amber-300 px-2 py-1 text-xs font-semibold text-slate-950">
+            <span aria-hidden="true">★ </span>
+            <span className="sr-only">Rating </span>
+            {movie.rating}
+          </span>
+        )}
+      </div>
 
-        <div className="flex items-center justify-between text-xs text-zinc-400">
+      <div className="p-3">
+        <h3 className="truncate text-sm font-semibold" title={movie.title}>
+          {movie.title}
+        </h3>
+
+        <div className="mt-2 flex items-center justify-between gap-2 text-xs text-slate-400">
           <span>{movie.year}</span>
           <span className="uppercase">{movie.language}</span>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

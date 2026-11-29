@@ -1,18 +1,16 @@
 import React from 'react'
 import { getPopularMovies } from './api/movieApi'
 import Home from './pages/Home';
+import { Route, Routes } from 'react-router-dom';
 
 const App = () => {
 
-  const handlClick = async()=>{
-    const data = await getPopularMovies();
-    console.log(data);
-    
-  }
 
   return (
     <div>
-      <Home/>
+      <Routes>
+        <Route path='/' element={<Home/>}/>
+      </Routes>
     </div>
   )
 }
