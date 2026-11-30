@@ -1,10 +1,11 @@
+import { Link } from "react-router-dom";
 import { getPosterUrl } from "../utils/constants";
 
 const MovieCard = ({ movie }) => {
   if (!movie) return null;
 
   return (
-    <article
+    <Link to={`/movie/${movie.id}`}
       data-id={movie.id}
       className="group w-36 overflow-hidden rounded-xl border border-slate-800 bg-slate-900 text-white transition-colors hover:border-slate-500 sm:w-48"
     >
@@ -41,7 +42,7 @@ const MovieCard = ({ movie }) => {
           <span className="uppercase">{movie.language}</span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 };
 

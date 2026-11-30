@@ -21,3 +21,11 @@ export const getTrendingMovies = async () => {
   return response.data;
 };
 
+export const getMoviesDetail = async(movieId) =>{
+    const response = await API.get(`/movie/${movieId}`);
+
+    return response.data;
+};
+
+
+
