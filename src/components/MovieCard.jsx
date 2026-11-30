@@ -7,7 +7,7 @@ const MovieCard = ({ movie }) => {
   return (
     <Link to={`/movie/${movie.id}`}
       data-id={movie.id}
-      className="group w-36 overflow-hidden rounded-xl border border-slate-800 bg-slate-900 text-white transition-colors hover:border-slate-500 sm:w-48"
+      className="group w-36 overflow-hidden rounded-xl border block shrink-0 border-slate-800 bg-slate-900 text-white transition-colors hover:border-slate-500 sm:w-48"
     >
       <div className="relative aspect-[2/3] overflow-hidden bg-slate-800">
         {movie.poster_path ? (
