@@ -71,7 +71,7 @@ const Home = () => {
           Trending This Week
         </h2>
 
-        <MovieGrid movies={trendingMovies} />
+        <MovieGrid movies={trendingMovies} showArrows />
       </section>
 
       <section aria-labelledby="popular-heading" className="min-w-0">
@@ -82,7 +82,7 @@ const Home = () => {
           Popular Movies
         </h2>
 
-        <MovieGrid movies={popularMovies} />
+        <MovieGrid movies={popularMovies} showArrows />
       </section>
     </div>
   </main>

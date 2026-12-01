@@ -27,5 +27,9 @@ export const getMoviesDetail = async(movieId) =>{
     return response.data;
 };
 
+export const getSimilarMovies = async(movieId)=>{
+    const response = await API.get(`/movie/${movieId}/similar`);
 
+    return response.data;
+};
 

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getMoviesDetail } from '../api/movieApi';
+import { getMoviesDetail, getSimilarMovies } from '../api/movieApi';
 import { getBackdropUrl, getPosterUrl } from '../utils/constants';
+import MovieGrid from '../components/MovieGrid';
 
 const MovieDetails = () => {
     const [movie, setMovie] = useState({})
+    const [similarMovies, setSimilarMovies] = useState([]);
 
     const {id} = useParams();
 
@@ -21,9 +23,19 @@ const MovieDetails = () => {
     const production_countries=movie.production_countries?.map((country) => country.name);
     const releaseDate=movie.release_date;
 
+    const fetchSimilarMovies = async()=>{
+        const response = await getSimilarMovies(id);
+        console.log('similar');
+        
+        setSimilarMovies(response.results)
+        
+    }
+
     useEffect(()=>{
-        fetchMovieDetail()
-    },[])
+        fetchMovieDetail();
+        fetchSimilarMovies();
+        window.scrollTo(0,0)
+    },[id])
 
   return (
     <div className="min-h-screen bg-[#0b0f19] text-white">
@@ -313,6 +325,22 @@ const MovieDetails = () => {
             )}
 
         </div>
+
+        {similarMovies?.length > 0 && (
+  <section
+    aria-labelledby="similar-movies-heading"
+    className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16"
+  >
+    <h2
+      id="similar-movies-heading"
+      className="mb-5 border-l-4 border-red-500 pl-4 text-xl font-bold sm:text-2xl"
+    >
+      Similar Movies
+    </h2>
+
+    <MovieGrid key={id} movies={similarMovies} showArrows />
+  </section>
+)}
 
     </div>
 );
