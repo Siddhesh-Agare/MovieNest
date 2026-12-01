@@ -33,3 +33,28 @@ export const getSimilarMovies = async(movieId)=>{
     return response.data;
 };
 
+export const searchMovies = async(query)=>{
+    const response = await API.get("search/movie",{
+        params:{
+            query,
+        },
+    });
+
+    return response.data.results;
+}
+
+export const getMovieGenres = async () => {
+  const { data } = await API.get("/genre/movie/list");
+  return data.genres;
+};
+
+export const discoverMovies = async ({ genreId, year }) => {
+  const { data } = await API.get("/discover/movie", {
+    params: {
+      with_genres: genreId || undefined,
+      primary_release_year: year || undefined,
+    },
+  });
+
+  return data.results;
+};

@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import MovieCard from "./MovieCard";
 
-const MovieGrid = ({ movies = [], showArrows = false }) => {
+const MovieGrid = ({ movies = [], showArrows = false, layout = "row" }) => {
   const rowRef = useRef(null);
 
   const scrollMovies = (direction) => {
@@ -13,6 +13,16 @@ const MovieGrid = ({ movies = [], showArrows = false }) => {
 
   const arrowClass =
     "grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-[#131925] text-xl text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500";
+
+    if (layout === "grid") {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+      {movies.map((movie) => (
+        <MovieCard key={movie.id} movie={movie} fluid />
+      ))}
+    </div>
+  );
+}
 
   return (
     <div className="relative min-w-0">

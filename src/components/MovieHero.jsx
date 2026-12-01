@@ -1,8 +1,9 @@
+import { Link } from "react-router-dom";
 import { getBackdropUrl } from "../utils/constants";
 
 const MovieHero = ({ movie }) => {
   return (
-    <section className="relative isolate flex min-h-[400px] items-end overflow-hidden rounded-2xl bg-slate-950 text-white sm:min-h-[480px]">
+    <Link to={`/movie/${movie.id}`} className="relative isolate flex min-h-[400px] items-end overflow-hidden rounded-2xl bg-slate-950 text-white sm:min-h-[480px]">
       <img
         src={getBackdropUrl(movie.backdrop_path)}
         alt=""
@@ -37,7 +38,7 @@ const MovieHero = ({ movie }) => {
           </p>
         )}
       </div>
-    </section>
+    </Link>
   );
 };
 
