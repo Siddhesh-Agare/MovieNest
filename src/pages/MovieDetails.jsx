@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getMoviesDetail, getSimilarMovies } from '../api/movieApi';
+import { getMovieCast, getMoviesDetail, getSimilarMovies } from '../api/movieApi';
 import { getBackdropUrl, getPosterUrl } from '../utils/constants';
 import MovieGrid from '../components/MovieGrid';
+import CastGrid from '../components/CastGrid';
+
 
 const MovieDetails = () => {
     const [movie, setMovie] = useState({})
     const [similarMovies, setSimilarMovies] = useState([]);
+    const [cast, setCast] = useState([])
 
     const {id} = useParams();
 
@@ -31,9 +34,17 @@ const MovieDetails = () => {
         
     }
 
+    const fetchMovieCast = async()=>{
+        const response = await getMovieCast(id);
+        console.log(response);
+        setCast(response)
+        
+    }
+
     useEffect(()=>{
         fetchMovieDetail();
         fetchSimilarMovies();
+        fetchMovieCast();
         window.scrollTo(0,0)
     },[id])
 
@@ -325,6 +336,24 @@ const MovieDetails = () => {
             )}
 
         </div>
+
+        {cast?.length > 0 && (
+  <section
+    aria-labelledby="similar-movies-heading"
+    className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16"
+  >
+    <h2
+      id="similar-movies-heading"
+      className="mb-5 border-l-4 border-red-500 pl-4 text-xl font-bold sm:text-2xl"
+    >
+      Movie Cast
+    </h2>
+
+    <CastGrid cast={cast}/>
+  </section>
+)}
+
+        
 
         {similarMovies?.length > 0 && (
   <section
