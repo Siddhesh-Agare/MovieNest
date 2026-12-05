@@ -1,11 +1,15 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { getPosterUrl } from "../utils/constants";
 
 const MovieCard = ({ movie }) => {
+
+  const {pathname , search} = useLocation();
+
+
   if (!movie) return null;
 
   return (
-    <Link to={`/movie/${movie.id}`}
+    <Link to={`/movie/${movie.id}`} state={{ from: pathname + search }}
       data-id={movie.id}
       className="group w-36 overflow-hidden rounded-xl border block shrink-0 border-slate-800 bg-slate-900 text-white transition-colors hover:border-slate-500 sm:w-48"
     >

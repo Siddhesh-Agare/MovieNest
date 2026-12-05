@@ -1,17 +1,32 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { getMovieCast, getMoviesDetail, getSimilarMovies } from '../api/movieApi';
 import { getBackdropUrl, getPosterUrl } from '../utils/constants';
 import MovieGrid from '../components/MovieGrid';
 import CastGrid from '../components/CastGrid';
+import { useDispatch, useSelector, useStore } from 'react-redux';
+import { addFavourite, removeFavourite, favouritesKey } from '../redux/features/favouritesSlice';
 
 
 const MovieDetails = () => {
     const [movie, setMovie] = useState({})
     const [similarMovies, setSimilarMovies] = useState([]);
     const [cast, setCast] = useState([])
+    const dispatch = useDispatch();
+    const store = useStore();
+    const location = useLocation();
+    const backTo = location.state?.from ?? "/";
+
 
     const {id} = useParams();
+    const movieId = Number(id);
+
+    // const isFavourite = useSelector((state)=>{
+    //     state.favourites.movies.some((savedMovie)=>savedMovie.id === movieId)
+    // })
+
+    const favourites = useSelector((state) => state.favourites.movies);
+    const isFavourite = favourites.some((savedMovie) => savedMovie.id === movieId);
 
     const fetchMovieDetail = async()=>{
         const responsne = await getMoviesDetail(id);
@@ -49,329 +64,219 @@ const MovieDetails = () => {
     },[id])
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white">
-
-        {/* Backdrop Section */}
-        <div className="relative md:min-h-[650px]">
-
-            {/* Backdrop Image */}
-            <div className="absolute top-0 left-0 w-full h-[260px] sm:h-[380px] md:h-full overflow-hidden">
-
-                {movie.backdrop_path && (
-                    <img
-                        src={getBackdropUrl(movie.backdrop_path)}
-                        alt={movie.title}
-                        className="w-full h-full object-cover object-center"
-                    />
-                )}
-
-                {/* Mobile Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/10 to-black/20 md:hidden"></div>
-
-                {/* Desktop Gradient */}
-                <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#0b0f19] via-[#0b0f19]/85 to-[#0b0f19]/30"></div>
-
-                <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-black/20"></div>
-
-            </div>
-
-            {/* Movie Content */}
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-10 md:py-16">
-
-                {/* Back Button */}
-                <Link
-                    to="/"
-                    className="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 px-4 py-2 rounded-lg text-sm text-gray-200 hover:bg-white/10 hover:text-white transition mb-6 md:mb-10"
-                >
-                    ← Back to Movies
-                </Link>
-
-                <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10 mt-24 sm:mt-40 md:mt-0">
-
-                    {/* Movie Poster */}
-                    <div className="w-[160px] sm:w-[220px] md:w-[280px] lg:w-[300px] shrink-0">
-
-                        {movie.poster_path ? (
-                            <img
-                                src={getPosterUrl(movie.poster_path)}
-                                alt={movie.title}
-                                className="w-full aspect-[2/3] object-cover rounded-xl shadow-2xl border border-white/10"
-                            />
-                        ) : (
-                            <div className="w-full aspect-[2/3] rounded-xl bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
-                                Poster unavailable
-                            </div>
-                        )}
-
-                    </div>
-
-                    {/* Movie Information */}
-                    <div className="flex-1 min-w-0 w-full md:py-4">
-
-                        {/* Title */}
-                        <h1 className="text-3xl sm:text-4xl lg:text-6xl font-bold leading-tight mb-3 text-center md:text-left break-words">
-                            {movie.title}
-                        </h1>
-
-                        {/* Tagline */}
-                        {movie.tagline && (
-                            <p className="text-gray-400 italic text-sm sm:text-lg mb-6 text-center md:text-left">
-                                {movie.tagline}
-                            </p>
-                        )}
-
-                        {/* Rating, Runtime and Release Date */}
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 mb-6">
-
-                            <span className="bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 px-3 py-2 rounded-lg text-sm font-semibold">
-                                {rating}
-                            </span>
-
-                            {releaseDate && (
-                                <span className="text-gray-300 text-sm">
-                                    {releaseDate}
-                                </span>
-                            )}
-
-                            {runtime && (
-                                <>
-                                    <span className="text-gray-500">•</span>
-
-                                    <span className="text-gray-300 text-sm">
-                                        {runtime}
-                                    </span>
-                                </>
-                            )}
-
-                            {movie.original_language && (
-                                <span className="border border-gray-500 px-3 py-1 rounded text-xs uppercase">
-                                    {movie.original_language}
-                                </span>
-                            )}
-
-                        </div>
-
-                        {/* Genres */}
-                        <div className="flex flex-wrap justify-center md:justify-start gap-2 sm:gap-3 mb-8">
-
-                            {movie.genres?.map((genre) => (
-                                <span
-                                    key={genre.id}
-                                    className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/10 border border-white/10 text-xs sm:text-sm text-gray-200"
-                                >
-                                    {genre.name}
-                                </span>
-                            ))}
-
-                        </div>
-
-                        {/* Overview */}
-                        <div className="mb-8">
-
-                            <h2 className="text-xl sm:text-2xl font-semibold mb-3">
-                                Overview
-                            </h2>
-
-                            <p className="text-gray-300 leading-relaxed text-sm sm:text-base lg:text-lg max-w-3xl">
-                                {movie.overview || "Overview not available."}
-                            </p>
-
-                        </div>
-
-                        {/* Basic Movie Details */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-8 border-t border-white/10 pt-6">
-
-                            <div>
-                                <p className="text-gray-500 text-xs sm:text-sm mb-2">
-                                    Status
-                                </p>
-
-                                <p className="font-medium text-sm sm:text-base">
-                                    {movie.status || "Not available"}
-                                </p>
-                            </div>
-
-                            <div>
-                                <p className="text-gray-500 text-xs sm:text-sm mb-2">
-                                    Original Title
-                                </p>
-
-                                <p className="font-medium text-sm sm:text-base break-words">
-                                    {movie.original_title || "Not available"}
-                                </p>
-                            </div>
-
-                            <div>
-                                <p className="text-gray-500 text-xs sm:text-sm mb-2">
-                                    Total Votes
-                                </p>
-
-                                <p className="font-medium text-sm sm:text-base">
-                                    {movie.vote_count?.toLocaleString() ?? "Not available"}
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+  <div className="min-h-screen bg-[#0b0f19] text-white">
+    <section className="relative isolate overflow-hidden">
+      {movie.backdrop_path && (
+        <div className="absolute inset-x-0 top-0 -z-10 h-64 sm:h-80 lg:h-full">
+          <img
+            src={getBackdropUrl(movie.backdrop_path)}
+            alt=""
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/30 to-black/20" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-[#0b0f19] via-[#0b0f19]/80 to-transparent lg:block" />
         </div>
+      )}
 
-        {/* Additional Movie Details */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 md:pb-16">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pb-14 lg:pt-8">
+        <Link
+          to={backTo}
+          className="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-black/60 px-4 text-sm font-medium backdrop-blur-sm transition-colors hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-red-400"
+        >
+          ← Back
+        </Link>
 
-            {/* Section Heading */}
-            <h2 className="text-xl sm:text-2xl font-bold mb-6 border-l-4 border-red-500 pl-4">
-                Movie Information
-            </h2>
+        <div
+          className={`grid items-start gap-6 md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10 ${
+            movie.backdrop_path ? "mt-24 sm:mt-36 lg:mt-10" : "mt-8"
+          }`}
+        >
+          <div className="mx-auto w-36 sm:w-44 md:mx-0 md:w-full">
+            {movie.poster_path ? (
+              <img
+                src={getPosterUrl(movie.poster_path)}
+                alt={`${movie.title} poster`}
+                className="aspect-[2/3] w-full rounded-2xl border border-white/15 object-cover shadow-2xl"
+              />
+            ) : (
+              <div className="grid aspect-[2/3] place-items-center rounded-2xl bg-slate-800 p-3 text-center text-sm text-slate-300">
+                Poster unavailable
+              </div>
+            )}
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="min-w-0 text-center md:text-left">
+            <h1 className="break-words text-3xl font-bold tracking-tight sm:text-4xl lg:text-6xl">
+              {movie.title}
+            </h1>
 
-                {/* Production Companies */}
-                <div className="bg-[#131925] border border-white/10 rounded-xl p-4 sm:p-6">
-
-                    <h3 className="text-base sm:text-lg font-semibold mb-4">
-                        Production Companies
-                    </h3>
-
-                    <div className="flex flex-wrap gap-2 sm:gap-3">
-
-                        {production_companies?.length > 0 ? (
-                            production_companies.map((company, index) => (
-                                <span
-                                    key={index}
-                                    className="max-w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs sm:text-sm text-gray-300 break-words"
-                                >
-                                    {company}
-                                </span>
-                            ))
-                        ) : (
-                            <p className="text-gray-500 text-sm">
-                                Not available
-                            </p>
-                        )}
-
-                    </div>
-
-                </div>
-
-                {/* Production Countries */}
-                <div className="bg-[#131925] border border-white/10 rounded-xl p-4 sm:p-6">
-
-                    <h3 className="text-base sm:text-lg font-semibold mb-4">
-                        Production Countries
-                    </h3>
-
-                    <div className="flex flex-wrap gap-2 sm:gap-3">
-
-                        {production_countries?.length > 0 ? (
-                            production_countries.map((country, index) => (
-                                <span
-                                    key={index}
-                                    className="max-w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs sm:text-sm text-gray-300 break-words"
-                                >
-                                    {country}
-                                </span>
-                            ))
-                        ) : (
-                            <p className="text-gray-500 text-sm">
-                                Not available
-                            </p>
-                        )}
-
-                    </div>
-
-                </div>
-
-                {/* Budget */}
-                <div className="bg-[#131925] border border-white/10 rounded-xl p-4 sm:p-6">
-
-                    <p className="text-gray-400 text-sm mb-3">
-                        Budget
-                    </p>
-
-                    <h3 className="text-xl sm:text-3xl font-bold break-words">
-                        {movie.budget > 0
-                            ? `$${movie.budget.toLocaleString()}`
-                            : "Not available"}
-                    </h3>
-
-                </div>
-
-                {/* Revenue */}
-                <div className="bg-[#131925] border border-white/10 rounded-xl p-4 sm:p-6">
-
-                    <p className="text-gray-400 text-sm mb-3">
-                        Revenue
-                    </p>
-
-                    <h3 className="text-xl sm:text-3xl font-bold text-green-400 break-words">
-                        {movie.revenue > 0
-                            ? `$${movie.revenue.toLocaleString()}`
-                            : "Not available"}
-                    </h3>
-
-                </div>
-
-            </div>
-
-            {/* Official Website */}
-            {movie.homepage && (
-                <div className="mt-6 sm:mt-8">
-
-                    <a
-                        href={movie.homepage}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block sm:inline-block text-center bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold transition-colors"
-                    >
-                        Visit Official Website ↗
-                    </a>
-
-                </div>
+            {movie.tagline && (
+              <p className="mt-2 text-sm italic text-slate-300 sm:text-lg">
+                {movie.tagline}
+              </p>
             )}
 
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-200 md:justify-start">
+              <span className="rounded-md bg-amber-300 px-2.5 py-1 font-semibold text-slate-950">
+                {rating}
+              </span>
+              {releaseDate && <span>{releaseDate}</span>}
+              {runtime && <span>{runtime}</span>}
+              {movie.original_language && (
+                <span className="rounded border border-white/20 px-2 py-1 text-xs uppercase">
+                  {movie.original_language}
+                </span>
+              )}
+            </div>
+
+            {movie.genres?.length > 0 && (
+              <ul
+                aria-label="Genres"
+                className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start"
+              >
+                {movie.genres.map((genre) => (
+                  <li
+                    key={genre.id}
+                    className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-200 sm:text-sm"
+                  >
+                    {genre.name}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
+              <button
+                type="button"
+                onClick={() => {
+                  if (isFavourite) {
+                    dispatch(removeFavourite(movieId));
+                    const updatedMovies = store.getState().favourites.movies;
+                    localStorage.setItem(favouritesKey, JSON.stringify(updatedMovies));
+                  } else {
+                    dispatch(
+                      addFavourite({
+                        id: movieId,
+                        title: movie.title,
+                        poster_path: movie.poster_path,
+                        rating: movie.vote_count > 0 ? movie.vote_average.toFixed(1) : null,
+                        year: movie.release_date?.slice(0, 4),
+                        language: movie.original_language,
+                      })
+                    );
+                    const updatedMovies = store.getState().favourites.movies;
+                    localStorage.setItem(favouritesKey, JSON.stringify(updatedMovies));
+                  }
+                }}
+                className={`rounded-lg px-5 py-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-red-400 ${
+                  isFavourite
+                    ? "border border-red-400/40 bg-red-500/10 text-red-200 hover:bg-red-500/20"
+                    : "bg-red-600 text-white hover:bg-red-700"
+                }`}
+              >
+                {isFavourite ? "Remove from Favourites" : "Add to Favourites"}
+              </button>
+
+              {movie.homepage && (
+                <a
+                  href={movie.homepage}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-white/20 bg-black/25 px-5 py-3 text-center text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-red-400"
+                >
+                  Official Website ↗
+                </a>
+              )}
+            </div>
+
+            <section className="mt-8 text-left">
+              <h2 className="text-lg font-semibold">Overview</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                {movie.overview || "Overview not available."}
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="movie-information-heading"
+      className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8"
+    >
+      <h2
+        id="movie-information-heading"
+        className="mb-5 border-l-4 border-red-500 pl-4 text-xl font-bold sm:text-2xl"
+      >
+        Movie Information
+      </h2>
+
+      <dl className="grid gap-3 rounded-2xl border border-white/10 bg-[#131925] p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
+        <div className="min-w-0 rounded-xl bg-white/5 p-4">
+          <dt className="text-sm text-slate-400">Status</dt>
+          <dd className="mt-1 font-medium">{movie.status || "Not available"}</dd>
         </div>
 
-        {cast?.length > 0 && (
-  <section
-    aria-labelledby="similar-movies-heading"
-    className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16"
-  >
-    <h2
-      id="similar-movies-heading"
-      className="mb-5 border-l-4 border-red-500 pl-4 text-xl font-bold sm:text-2xl"
-    >
-      Movie Cast
-    </h2>
+        <div className="min-w-0 rounded-xl bg-white/5 p-4">
+          <dt className="text-sm text-slate-400">Original Title</dt>
+          <dd className="mt-1 break-words font-medium">
+            {movie.original_title || "Not available"}
+          </dd>
+        </div>
 
-    <CastGrid cast={cast}/>
-  </section>
-)}
+        <div className="min-w-0 rounded-xl bg-white/5 p-4">
+          <dt className="text-sm text-slate-400">Total Votes</dt>
+          <dd className="mt-1 font-medium">
+            {movie.vote_count?.toLocaleString() ?? "Not available"}
+          </dd>
+        </div>
 
-        
+        <div className="min-w-0 rounded-xl bg-white/5 p-4">
+          <dt className="text-sm text-slate-400">Production Companies</dt>
+          <dd className="mt-2 break-words text-sm leading-relaxed text-slate-200">
+            {production_companies?.join(", ") || "Not available"}
+          </dd>
+        </div>
 
-        {similarMovies?.length > 0 && (
-  <section
-    aria-labelledby="similar-movies-heading"
-    className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16"
-  >
-    <h2
-      id="similar-movies-heading"
-      className="mb-5 border-l-4 border-red-500 pl-4 text-xl font-bold sm:text-2xl"
-    >
-      Similar Movies
-    </h2>
+        <div className="min-w-0 rounded-xl bg-white/5 p-4">
+          <dt className="text-sm text-slate-400">Production Countries</dt>
+          <dd className="mt-2 break-words text-sm leading-relaxed text-slate-200">
+            {production_countries?.join(", ") || "Not available"}
+          </dd>
+        </div>
 
-    <MovieGrid key={id} movies={similarMovies} showArrows />
-  </section>
-)}
+        <div className="min-w-0 rounded-xl bg-white/5 p-4">
+          <dt className="text-sm text-slate-400">Budget</dt>
+          <dd className="mt-1 break-words font-medium">
+            {movie.budget > 0 ? `$${movie.budget.toLocaleString()}` : "Not available"}
+          </dd>
 
-    </div>
+          <dt className="mt-3 text-sm text-slate-400">Box Office Revenue</dt>
+          <dd className="mt-1 break-words font-medium">
+            {movie.revenue > 0 ? `$${movie.revenue.toLocaleString()}` : "Not available"}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    {cast?.length > 0 && <CastGrid key={id} cast={cast} />}
+
+    {similarMovies?.length > 0 && (
+      <section
+        aria-labelledby="similar-movies-heading"
+        className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8"
+      >
+        <h2
+          id="similar-movies-heading"
+          className="mb-4 border-l-4 border-red-500 pl-4 text-xl font-bold sm:text-2xl"
+        >
+          Similar Movies
+        </h2>
+
+        <MovieGrid key={id} movies={similarMovies} showArrows />
+      </section>
+    )}
+  </div>
 );
 }
 
