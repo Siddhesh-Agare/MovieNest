@@ -53,3 +53,21 @@ export const getMovieGenres = async () => {
   return data.genres;
 };
 
+export const getUpcomingMovies = async () => {
+  const { data } = await API.get("/movie/upcoming", {
+    params: { region: "IN" },
+  });
+
+  return data;
+};
+
+export const getMovieTrailer = async (id) => {
+  const { data } = await API.get(`/movie/${id}/videos`);
+
+  const trailers = (data.results ?? []).filter(
+    (video) => video.site === "YouTube" && video.type === "Trailer"
+  );
+
+  return trailers.find((video) => video.official) ?? trailers[0] ?? null;
+};
+

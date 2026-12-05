@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { getPopularMovies, getTrendingMovies } from '../api/movieApi'
+import { getPopularMovies, getTrendingMovies, getUpcomingMovies } from '../api/movieApi'
 import { getPosterUrl } from '../utils/constants';
 import MovieGrid from '../components/MovieGrid';
 import MovieHero from '../components/MovieHero';
@@ -8,7 +8,8 @@ import MovieHeroCarousel from '../components/MovieHeroCarousel';
 const Home = () => {
 
   const [popularMovies, setPopularMovies] = useState([]);
-  const [trendingMovies, setTrendingMovies] = useState([])
+  const [trendingMovies, setTrendingMovies] = useState([]);
+  const [upcomingMovies, setUpcomingMovies] = useState([]);
 
   const fetchPopularMovies = async()=>{
     const response  = await getPopularMovies();
@@ -49,13 +50,30 @@ const Home = () => {
     
   }
 
-  
-  
+  const fetchUpcomingMovies = async()=>{
+
+     const response = await getUpcomingMovies();
+    console.log(response.results);
+
+    const data = response.results.map((movie)=>({
+      id:movie.id,
+      language:movie.original_language,
+      title:movie.original_title,
+      poster_path:movie.poster_path,
+      year:movie.release_date.split("-")[0],
+      // rating:movie.vote_average.toFixed(1)
+    }));
+
+    setUpcomingMovies(data);
+
+  }
 
 
   useEffect(()=>{
     fetchPopularMovies();
     fetchTrendingMovies();
+    fetchUpcomingMovies();
+    
   },[])
 
   return (
@@ -72,6 +90,17 @@ const Home = () => {
         </h2>
 
         <MovieGrid movies={trendingMovies} showArrows />
+      </section>
+
+      <section aria-labelledby="popular-heading" className="min-w-0">
+        <h2
+          id="popular-heading"
+          className="mb-4 text-xl font-bold tracking-tight sm:text-2xl"
+        >
+          Upcomming Movies
+        </h2>
+
+        <MovieGrid movies={upcomingMovies} showArrows />
       </section>
 
       <section aria-labelledby="popular-heading" className="min-w-0">
