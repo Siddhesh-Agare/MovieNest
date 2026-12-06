@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: "https://api.themoviedb.org/3",
+  baseURL: "https://api.tmdb.org/3",
   headers: {
     Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
     accept: "application/json",
@@ -70,4 +70,5 @@ export const getMovieTrailer = async (id) => {
 
   return trailers.find((video) => video.official) ?? trailers[0] ?? null;
 };
+
 

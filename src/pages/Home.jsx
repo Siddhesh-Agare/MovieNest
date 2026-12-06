@@ -53,7 +53,7 @@ const Home = () => {
   const fetchUpcomingMovies = async()=>{
 
      const response = await getUpcomingMovies();
-    console.log(response.results);
+    // console.log(response.results);
 
     const data = response.results.map((movie)=>({
       id:movie.id,

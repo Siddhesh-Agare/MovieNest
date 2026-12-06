@@ -60,7 +60,7 @@ const MovieDetails = () => {
 
     const fetchMovieTrailer = async()=>{
         const response = await getMovieTrailer(id);
-        console.log(response);
+        // console.log(response);
         setTrailer(response);
         
     }
