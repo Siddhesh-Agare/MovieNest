@@ -48,6 +48,10 @@ const Navbar = () => {
             Explore
           </Link>
 
+          <Link to="/movies/reels" onClick={closeMenu} className={linkClass}>
+            Trailer Rush
+          </Link>
+
           <Link
             to="/movies/favourites"
             onClick={closeMenu}
