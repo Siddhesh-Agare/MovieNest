@@ -82,54 +82,48 @@ const Home = () => {
   },[])
 
   return (
-     <main className="min-h-screen bg-slate-950 text-white">
-    <div className="mx-auto max-w-7xl space-y-10 px-4 pb-12 pt-5 sm:px-6 sm:pt-8 lg:space-y-14 lg:px-8">
-      <MovieHeroCarousel movies={popularMovies} />
+     <main className="min-h-screen bg-[#0b0f19] text-white">
+  <div className="mx-auto max-w-7xl space-y-8 px-4 pb-12 pt-4 sm:space-y-12 sm:px-6 sm:pt-6 lg:px-8">
+    <MovieHeroCarousel movies={popularMovies} />
 
-      <section aria-labelledby="trending-heading" className="min-w-0">
-        <h2
-          id="trending-heading"
-          className="mb-4 text-xl font-bold tracking-tight sm:text-2xl"
-        >
-          Trending This Week
-        </h2>
+    <section aria-labelledby="trending-heading" className="min-w-0">
+      <h2
+        id="trending-heading"
+        className="mb-4 border-l-4 border-red-500 pl-3 text-xl font-bold tracking-tight sm:text-2xl"
+      >
+        Trending This Week
+      </h2>
 
-        <MovieGrid movies={trendingMovies} showArrows />
-      </section>
-      <section aria-labelledby="trending-heading" className="min-w-0">
-        <h2
-          id="trending-heading"
-          className="mb-4 text-xl font-bold tracking-tight sm:text-2xl"
-        >
-          Trending This Week
-        </h2>
+      <MovieGrid movies={trendingMovies} showArrows />
+    </section>
 
-        <LanguageGrid/>
-      </section>
-
-      <section aria-labelledby="popular-heading" className="min-w-0">
-        <h2
-          id="popular-heading"
-          className="mb-4 text-xl font-bold tracking-tight sm:text-2xl"
-        >
-          Upcomming Movies
-        </h2>
-
-        <MovieGrid movies={upcomingMovies} showArrows />
-      </section>
-
-      <section aria-labelledby="popular-heading" className="min-w-0">
-        <h2
-          id="popular-heading"
-          className="mb-4 text-xl font-bold tracking-tight sm:text-2xl"
-        >
-          Popular Movies
-        </h2>
-
-        <MovieGrid movies={popularMovies} showArrows />
-      </section>
+    <div className="min-w-0 rounded-2xl border border-white/10 bg-[#131925] px-3 pb-2 pt-4 sm:px-5 sm:pt-5">
+      <LanguageGrid />
     </div>
-  </main>
+
+    <section aria-labelledby="upcoming-heading" className="min-w-0">
+      <h2
+        id="upcoming-heading"
+        className="mb-4 border-l-4 border-red-500 pl-3 text-xl font-bold tracking-tight sm:text-2xl"
+      >
+        Coming Soon
+      </h2>
+
+      <MovieGrid movies={upcomingMovies} showArrows />
+    </section>
+
+    <section aria-labelledby="popular-heading" className="min-w-0">
+      <h2
+        id="popular-heading"
+        className="mb-4 border-l-4 border-red-500 pl-3 text-xl font-bold tracking-tight sm:text-2xl"
+      >
+        Popular Movies
+      </h2>
+
+      <MovieGrid movies={popularMovies} showArrows />
+    </section>
+  </div>
+</main>
   )
 }
 
