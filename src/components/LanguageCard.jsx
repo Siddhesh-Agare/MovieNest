@@ -5,7 +5,7 @@ const LanguageCard = ({language}) => {
   return (
     <Link
       to={`/movies/browse?language=${language.code}`}
-           className="flex h-24 w-40 flex-col justify-center rounded-xl border border-white/10 bg-gradient-to-br from-red-950 to-[#131925] px-4 text-white transition-colors hover:border-red-400 focus-visible:ring-2 focus-visible:ring-red-400 sm:w-48"
+           className={`flex h-24 w-40 flex-col justify-center rounded-xl border border-white/10 bg-gradient-to-br px-4 text-white transition-colors focus-visible:ring-2 focus-visible:ring-red-400 sm:w-48 ${language.theme}`}
 
     >
       <span lang={language.code} className="text-xl font-bold">
