@@ -1,24 +1,31 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getMoviesByLanguage } from "../api/movieApi";
+import { getMoviesByGenre, getMoviesByLanguage } from "../api/movieApi";
 import MovieGrid from "../components/MovieGrid";
 
 const BrowseLanguage = () => {
   const [searchParams] = useSearchParams();
   const language = searchParams.get("language");
+  const genre = searchParams.get("genre");
 
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    if (!language) return;
+    if (!language && !genre) return;
 
     async function fetchMoviesByLanguage() {
       setLoading(true);
 
       try {
-        const response = await getMoviesByLanguage(language, page);
+        const response = genre
+        ? await getMoviesByGenre(genre, page)
+        : await getMoviesByLanguage(language, page);
+
+        console.log(response);
+        
+
         setMovies(response);
       } catch (error) {
         console.error("Could not load movies:", error);
@@ -37,7 +44,7 @@ const BrowseLanguage = () => {
     <div className="min-h-screen bg-[#0b0f19] text-white">
   <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
     <h1 className="mb-6 border-l-4 border-red-500 pl-4 text-2xl font-bold tracking-tight sm:mb-8 sm:text-3xl">
-      Browse by Language
+      Browse by {genre ? "Genre" : "Language"}
     </h1>
 
     <div aria-busy={loading}>

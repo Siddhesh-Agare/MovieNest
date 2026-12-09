@@ -5,6 +5,7 @@ import MovieGrid from '../components/MovieGrid';
 import MovieHero from '../components/MovieHero';
 import MovieHeroCarousel from '../components/MovieHeroCarousel';
 import LanguageGrid from '../components/LanguageGrid';
+import GenreGrid from '../components/GenreGrid';
 
 const Home = () => {
 
@@ -111,6 +112,10 @@ const Home = () => {
 
       <MovieGrid movies={upcomingMovies} showArrows />
     </section>
+
+    <div className="min-w-0 rounded-2xl border border-white/10 bg-[#131925] px-3 pb-2 pt-4 sm:px-5 sm:pt-5">
+      <GenreGrid/>
+    </div>
 
     <section aria-labelledby="popular-heading" className="min-w-0">
       <h2

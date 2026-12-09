@@ -83,4 +83,12 @@ export const getMoviesByLanguage = async (language,page=1) => {
   return data.results;
 };
 
+export const getMoviesByGenre = async (genre, page = 1) => {
+  const { data } = await API.get("/discover/movie", {
+    params: { with_genres: genre, page },
+  });
+
+  return data.results;
+};
+
 
