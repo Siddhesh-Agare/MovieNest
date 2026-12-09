@@ -71,4 +71,16 @@ export const getMovieTrailer = async (id) => {
   return trailers.find((video) => video.official) ?? trailers[0] ?? null;
 };
 
+export const getMoviesByLanguage = async (language,page=1) => {
+  const { data } = await API.get("/discover/movie", {
+    params: {
+      with_original_language: language,
+      sort_by: "popularity.desc",
+      page,
+    },
+  });
+
+  return data.results;
+};
+
 

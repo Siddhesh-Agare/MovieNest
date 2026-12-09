@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { getPosterUrl } from "../utils/constants";
 
-const MovieCard = ({ movie }) => {
+const MovieCard = ({ movie, fluid = false }) => {
 
   const {pathname , search} = useLocation();
 
@@ -9,10 +9,14 @@ const MovieCard = ({ movie }) => {
   if (!movie) return null;
 
   return (
-    <Link to={`/movie/${movie.id}`} state={{ from: pathname + search }}
-      data-id={movie.id}
-      className="group w-36 overflow-hidden rounded-xl border block shrink-0 border-slate-800 bg-slate-900 text-white transition-colors hover:border-slate-500 sm:w-48"
-    >
+    <Link
+  to={`/movie/${movie.id}`}
+  state={{ from: pathname + search }}
+  data-id={movie.id}
+  className={`group block shrink-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900 text-white transition-colors hover:border-slate-500 ${
+    fluid ? "w-full min-w-0" : "w-28 sm:w-36 lg:w-48"
+  }`}
+>
       <div className="relative aspect-[2/3] overflow-hidden bg-slate-800">
         {movie.poster_path ? (
           <img

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { getPopularMovies, getTrendingMovies, getUpcomingMovies } from '../api/movieApi'
+import { getMoviesByLanguage, getPopularMovies, getTrendingMovies, getUpcomingMovies } from '../api/movieApi'
 import { getPosterUrl } from '../utils/constants';
 import MovieGrid from '../components/MovieGrid';
 import MovieHero from '../components/MovieHero';
 import MovieHeroCarousel from '../components/MovieHeroCarousel';
+import LanguageGrid from '../components/LanguageGrid';
 
 const Home = () => {
 
@@ -68,6 +69,10 @@ const Home = () => {
 
   }
 
+  // const fetchMovieByLanguage = async()=>{
+  //   const response = await getMoviesByLanguage()
+  // }
+
 
   useEffect(()=>{
     fetchPopularMovies();
@@ -90,6 +95,16 @@ const Home = () => {
         </h2>
 
         <MovieGrid movies={trendingMovies} showArrows />
+      </section>
+      <section aria-labelledby="trending-heading" className="min-w-0">
+        <h2
+          id="trending-heading"
+          className="mb-4 text-xl font-bold tracking-tight sm:text-2xl"
+        >
+          Trending This Week
+        </h2>
+
+        <LanguageGrid/>
       </section>
 
       <section aria-labelledby="popular-heading" className="min-w-0">
